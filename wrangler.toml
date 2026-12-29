@@ -22,3 +22,8 @@ CHECKOUT_URL = "https://your-dodo-checkout-link.example"
 # binding = "DB"
 # database_name = "torqray-db"
 # database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "torqray-db"
+database_id = "36de16d8-0b2c-4446-b6ca-c6141cf46e0e"

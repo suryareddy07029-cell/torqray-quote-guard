@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local `npx wrangler dev` testing.
+# NEVER commit .dev.vars to GitHub.
+GEMINI_API_KEY=your_google_ai_studio_api_key_here
+DODO_WEBHOOK_SECRET=your_dodo_payments_webhook_secret_optional

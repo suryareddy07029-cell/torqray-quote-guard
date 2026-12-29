@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-palette="electric-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040711" />
+  <meta name="description" content="TorqRay — Liquid Glass AI Repair Quote Auditor & Vehicle Intelligence for Cars and Motorcycles." />
+  <title>TorqRay — AI Vehicle Intelligence &amp; Quote Guard</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Ambient Refracted Light Orbs + Telemetry Grid -->
+  <div class="hud-backdrop" aria-hidden="true">
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-orb orb-3"></div>
+  </div>
+
+  <!-- Liquid Glass Sticky Navigation -->
+  <nav id="topNav" class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl glass-subcard flex items-center justify-center p-1 group-hover:scale-105 transition">
+          <svg class="w-full h-full" viewBox="0 0 64 64" fill="none">
+            <path d="M13 44A20 20 0 1 1 51 44" stroke="var(--accent-1)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="5.5" fill="var(--accent-2)"/>
+            <path d="M32 34L44 21" stroke="#F8FAFC" stroke-width="3.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-display text-lg font-bold tracking-tight text-white">
+            Torq<span class="accent-text">Ray</span>
+          </div>
+          <div class="font-mono-hud text-[9px] tracking-[0.2em] text-zinc-400 uppercase mt-0.5">
+            AI VEHICLE X-RAY
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Live Accent Palette Switcher -->
+      <div class="hidden md:flex items-center gap-3">
+        <div class="palette-pill font-mono-hud" role="group" aria-label="Accent Palette">
+          <button type="button" class="palette-btn active" data-set-palette="electric-blue" title="Electric Blue">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #38bdf8, #3b82f6);"></span>
+            <span>ELECTRIC</span>
+          </button>
+          <button type="button" class="palette-btn" data-set-palette="emerald-crimson" title="Emerald / Crimson">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #10b981, #f43f5e);"></span>
+            <span>EMERALD</span>
+          </button>
+          <button type="button" class="palette-btn" data-set-palette="amber-cyan" title="Amber / Cyan">
+            <span class="swatch-dot" style="background: linear-gradient(135deg, #f59e0b, #06b6d4);"></span>
+            <span>AMBER</span>
+          </button>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.12] backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 hud-pulse"></span>
+          <span id="engineStatusBadge" class="font-mono-hud text-[10px] text-zinc-200 tracking-wide">
+            VISION ENGINE READY
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="demoAuditBtn" type="button"
+          class="min-h-[40px] px-3.5 py-2 rounded-xl accent-btn-outline font-mono-hud text-xs font-semibold tracking-wide">
+          LIVE DEMO
+        </button>
+        <button id="togglePassBtn" type="button"
+          class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-100 font-mono-hud text-xs font-semibold tracking-wide backdrop-blur-md transition">
+          PRO PASS
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Command Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-9 pb-20">
+    <!-- Mobile Accent Palette Switcher -->
+    <div id="mobilePaletteBar" class="flex md:hidden items-center justify-between gap-2 mb-5">
+      <span class="font-mono-hud text-[10px] uppercase tracking-widest text-zinc-400">ACCENT HUD</span>
+      <div class="palette-pill font-mono-hud" role="group" aria-label="Mobile Accent Palette">
+        <button type="button" class="palette-btn active" data-set-palette="electric-blue">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #38bdf8, #3b82f6);"></span>
+          <span>BLUE</span>
+        </button>
+        <button type="button" class="palette-btn" data-set-palette="emerald-crimson">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #10b981, #f43f5e);"></span>
+          <span>EMERALD</span>
+        </button>
+        <button type="button" class="palette-btn" data-set-palette="amber-cyan">
+          <span class="swatch-dot" style="background: linear-gradient(135deg, #f59e0b, #06b6d4);"></span>
+          <span>AMBER</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pro Pass Drawer -->
+    <div id="passDrawer" class="hidden max-w-xl mx-auto mb-6 glass-panel rounded-2xl p-4 space-y-3 animate-reveal">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full accent-dot"></span>
+          <span class="font-mono-hud text-xs font-semibold uppercase tracking-widest accent-text">
+            Activate TorqRay Pro Pass
+          </span>
+        </div>
+        <span id="passStatusText" class="font-mono-hud text-[11px] text-zinc-400"></span>
+      </div>
+      <div class="flex gap-2">
+        <input id="passTokenInput" type="text" placeholder="TRQ-XXXXX-XXXXX" autocomplete="off"
+          class="flex-1 min-h-[44px] glass-input rounded-xl px-3.5 font-mono-hud text-xs uppercase tracking-wider placeholder-zinc-500" />
+        <button id="savePassBtn" type="button"
+          class="min-h-[44px] px-5 rounded-xl cta-glow font-display text-xs font-bold uppercase tracking-wider">
+          Apply
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Headline -->
+    <header id="heroHeader" class="max-w-3xl mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full accent-chip mb-4">
+        <span class="w-1.5 h-1.5 rounded-full accent-dot"></span>
+        <span class="font-mono-hud text-[11px] font-semibold tracking-[0.14em] uppercase">
+          MODULE 01 // LIQUID GLASS QUOTE GUARD
+        </span>
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]">
+        X-Ray vision for every <span class="hero-gradient-text">car &amp; motorcycle</span> repair bill.
+      </h1>
+      <p class="text-zinc-300/85 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+        Upload any workshop or dealership estimate. TorqRay decodes line items, flags padded labor and unnecessary flushes, and gives you exact questions to cut your bill in 15 seconds.
+      </p>
+    </header>
+
+    <!-- 2-Column Glass Cockpit Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN: Frosted Scanner & Telemetry Inputs -->
+      <section id="scannerColumn" class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-white/[0.1] pb-3.5">
+          <div>
+            <p class="font-mono-hud text-[10px] uppercase tracking-[0.18em] accent-text">INPUT TERMINAL</p>
+            <h2 class="font-display text-lg font-bold text-white mt-0.5">Scan Repair Estimate</h2>
+          </div>
+          <span class="font-mono-hud text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/15 text-zinc-200">
+            15 SEC
+          </span>
+        </div>
+
+        <form id="auditForm" class="space-y-4">
+          <!-- Holographic Frosted Viewfinder -->
+          <div>
+            <label for="quoteImage" class="block font-mono-hud text-[11px] uppercase tracking-wider text-zinc-300/80 mb-2">
+              01 // Estimate Photo
+            </label>
+            <label for="quoteImage" id="dropZone"
+              class="viewfinder relative flex flex-col items-center justify-center min-h-[192px] rounded-2xl p-5 cursor-pointer overflow-hidden">
+              <span class="reticle-corner reticle-tl"></span>
+              <span class="reticle-corner reticle-tr"></span>
+              <span class="reticle-corner reticle-bl"></span>
+              <span class="reticle-corner reticle-br"></span>
+
+              <div id="previewWrapper" class="hidden relative w-full flex flex-col items-center">
+                <div class="relative rounded-xl overflow-hidden border border-white/15 max-h-56 w-full flex items-center justify-center bg-black/70">
+                  <img id="previewImg" class="max-h-56 w-auto object-contain" alt="Repair estimate preview" />
+                  <div id="laserOverlay" class="hidden absolute inset-0 bg-slate-950/35 backdrop-blur-[1.5px]">
+                    <div class="scan-laser-line"></div>
+                  </div>
+                </div>
+                <span id="fileMeta" class="font-mono-hud text-[11px] accent-text mt-2.5"></span>
+              </div>
+
+              <div id="emptyUploadState" class="flex flex-col items-center text-center py-2">
+                <div class="w-12 h-12 rounded-2xl accent-chip flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <circle cx="12" cy="13" r="3.5"/>
+                  </svg>
+                </div>
+                <span id="uploadPrompt" class="text-sm font-semibold text-white">Tap to capture or drop quote photo</span>
+                <span class="text-xs text-zinc-400 mt-1">JPG, PNG, WebP &bull; Compressed privately on device</span>
+              </div>
+
+              <input id="quoteImage" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Vehicle Class Segmented Glass Switch -->
+          <div>
+            <span class="block font-mono-hud text-[11px] uppercase tracking-wider text-zinc-300/80 mb-2">
+              02 // Vehicle Class
+            </span>
+            <input id="vehicleType" type="hidden" value="Car" />
+            <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="Vehicle Type">
+              <button type="button" data-vtype="Car"
+                class="seg-btn active min-h-[46px] rounded-xl text-sm font-semibold text-zinc-200 flex items-center justify-center gap-2">
+                <span>Car / SUV</span>
+              </button>
+              <button type="button" data-vtype="Motorcycle"
+                class="seg-btn min-h-[46px] rounded-xl text-sm font-semibold text-zinc-200 flex items-center justify-center gap-2">
+                <span>Motorcycle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Vehicle & Region Frosted Inputs -->
+          <div class="space-y-3">
+            <div>
+              <label for="vehicle" class="block font-mono-hud text-[11px] uppercase tracking-wider text-zinc-300/80 mb-1.5">
+                03 // Make, Model &amp; Year
+              </label>
+              <input id="vehicle" type="text" placeholder="e.g. 2019 BMW 530d or Triumph Scrambler 400 X"
+                class="w-full min-h-[46px] glass-input rounded-xl px-3.5 text-sm placeholder-zinc-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-7">
+                <label for="location" class="block font-mono-hud text-[11px] uppercase tracking-wider text-zinc-300/80 mb-1.5">
+                  04 // City &amp; Country
+                </label>
+                <input id="location" type="text" placeholder="Austin, USA / Bengaluru, IN"
+                  class="w-full min-h-[46px] glass-input rounded-xl px-3.5 text-sm placeholder-zinc-500" />
+              </div>
+              <div class="sm:col-span-5">
+                <label for="currency" class="block font-mono-hud text-[11px] uppercase tracking-wider text-zinc-300/80 mb-1.5">
+                  Currency
+                </label>
+                <select id="currency"
+                  class="w-full min-h-[46px] glass-input rounded-xl px-3 font-mono-hud text-sm">
+                  <option value="USD">USD ($)</option>
+                  <option value="INR">INR (&#8377;)</option>
+                  <option value="GBP">GBP (&pound;)</option>
+                  <option value="EUR">EUR (&euro;)</option>
+                  <option value="AED">AED</option>
+                  <option value="AUD">AUD (A$)</option>
+                  <option value="CAD">CAD (C$)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button id="submitBtn" type="submit"
+            class="w-full min-h-[52px] cta-glow font-display font-bold text-sm uppercase tracking-wider rounded-2xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+            <span>Run AI Quote X-Ray</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+
+          <p id="errorBox" class="hidden text-xs text-rose-200 bg-rose-950/55 backdrop-blur-md border border-rose-400/35 rounded-xl p-3.5 font-medium"></p>
+        </form>
+      </section>
+
+      <!-- RIGHT COLUMN: Glass Telemetry Output Deck -->
+      <section id="outputColumn" class="lg:col-span-7 space-y-4">
+        <!-- Idle Standby HUD -->
+        <div id="standbyHud" class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-hud text-[11px] uppercase tracking-[0.18em] accent-text">
+              TELEMETRY STANDBY
+            </span>
+            <span class="font-mono-hud text-[11px] text-zinc-400">AWAITING ESTIMATE</span>
+          </div>
+
+          <div class="space-y-2">
+            <h3 class="font-display text-2xl font-bold text-white">Your live forensic breakdown appears here.</h3>
+            <p class="text-sm text-zinc-300/85 leading-relaxed">
+              Every scan checks independent-shop labor books, detects overlapping charges, and separates genuine safety work from high-margin workshop upsells.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-subcard rounded-2xl p-4 space-y-1.5">
+              <span class="font-mono-hud text-[10px] accent-text uppercase tracking-widest">STEP 01</span>
+              <div class="font-display font-bold text-sm text-white">Snap Quote</div>
+              <p class="text-xs text-zinc-400 leading-relaxed">Paper invoice, PDF screenshot, or handwritten estimate.</p>
+            </div>
+            <div class="glass-subcard rounded-2xl p-4 space-y-1.5">
+              <span class="font-mono-hud text-[10px] accent-text-2 uppercase tracking-widest">STEP 02</span>
+              <div class="font-display font-bold text-sm text-white">AI Decodes</div>
+              <p class="text-xs text-zinc-400 leading-relaxed">Scores pricing fairness 0&ndash;100 and catches padded labor.</p>
+            </div>
+            <div class="glass-subcard rounded-2xl p-4 space-y-1.5">
+              <span class="font-mono-hud text-[10px] text-emerald-300 uppercase tracking-widest">STEP 03</span>
+              <div class="font-display font-bold text-sm text-white">Text &amp; Save</div>
+              <p class="text-xs text-zinc-400 leading-relaxed">Copy exact mechanic questions to cut unnecessary charges.</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/[0.1] flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-zinc-300">Preview the frosted telemetry HUD with a real sample bill:</span>
+            <button id="standbyDemoBtn" type="button"
+              class="min-h-[42px] px-4 py-2 rounded-xl accent-btn-outline text-xs font-mono-hud font-semibold">
+              LOAD SAMPLE BMW AUDIT &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Staged Scanning Progress HUD -->
+        <div id="loadingBox" class="hidden glass-panel rounded-3xl p-6 sm:p-8 space-y-5 animate-reveal">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full accent-dot hud-pulse"></span>
+              <span class="font-mono-hud text-xs font-semibold uppercase tracking-widest accent-text">
+                X-RAY SCAN IN PROGRESS
+              </span>
+            </div>
+            <span id="scanTimer" class="font-mono-hud text-xs text-zinc-300">0.0s</span>
+          </div>
+
+          <div class="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden border border-white/10">
+            <div id="scanProgressBar" class="h-full progress-fill rounded-full transition-all duration-500" style="width: 18%"></div>
+          </div>
+
+          <div id="scanStages" class="space-y-2.5 font-mono-hud text-xs">
+            <div class="stage-row flex items-center gap-2.5 accent-text" data-stage="0">
+              <span>&#9656;</span><span>01. EXTRACTING LINE ITEMS &amp; PART NUMBERS...</span>
+            </div>
+            <div class="stage-row flex items-center gap-2.5 text-zinc-500" data-stage="1">
+              <span>&#9675;</span><span>02. BENCHMARKING REGIONAL LABOR RATES...</span>
+            </div>
+            <div class="stage-row flex items-center gap-2.5 text-zinc-500" data-stage="2">
+              <span>&#9675;</span><span>03. CHECKING OVERLAPPING LABOR &amp; UPSELLS...</span>
+            </div>
+            <div class="stage-row flex items-center gap-2.5 text-zinc-500" data-stage="3">
+              <span>&#9675;</span><span>04. GENERATING MECHANIC NEGOTIATION SCRIPT...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paywall Unlock Card -->
+        <div id="paywallBox" class="hidden glass-panel rounded-3xl p-6 space-y-4 animate-reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg accent-chip font-mono-hud text-[11px] uppercase">
+            FREE AUDIT QUOTA COMPLETE
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Unlock Unlimited TorqRay Audits</h2>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            Compare quotes from multiple workshops for 7 full days with a single one-time pass. Zero recurring subscription traps.
+          </p>
+          <a id="checkoutLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="block text-center w-full min-h-[48px] leading-[48px] cta-glow font-display font-bold rounded-2xl text-sm uppercase tracking-wider">
+            Get 7-Day Unlimited Pass &mdash; $9.99
+          </a>
+        </div>
+
+        <!-- Dynamic Audit Results Mount -->
+        <div id="resultsSection" class="hidden space-y-4 animate-reveal"></div>
+      </section>
+    </div>
+
+    <!-- TorqRay Ecosystem Roadmap Strip -->
+    <section id="ecosystemSection" class="mt-14 pt-8 border-t border-white/[0.1]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="font-mono-hud text-[10px] uppercase tracking-[0.2em] text-zinc-400">THE TORQRAY PLATFORM</span>
+          <h2 class="font-display text-xl font-bold text-white mt-0.5">Built for the future of vehicle ownership</h2>
+        </div>
+        <span class="font-mono-hud text-[11px] text-zinc-400">GLOBAL // CARS &amp; MOTORCYCLES</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-hud text-[11px] accent-text">MODULE 01</span>
+            <span class="font-mono-hud text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">LIVE</span>
+          </div>
+          <h3 class="font-display font-bold text-white">TorqRay Quote Guard</h3>
+          <p class="text-xs text-zinc-300/80 mt-1.5 leading-relaxed">Instant AI forensic audits for workshop estimates, parts markups, and overlapping labor.</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 opacity-90">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-hud text-[11px] accent-text-2">MODULE 02</span>
+            <span class="font-mono-hud text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-300 border border-white/15">NEXT</span>
+          </div>
+          <h3 class="font-display font-bold text-white">TorqRay X-Ray</h3>
+          <p class="text-xs text-zinc-300/80 mt-1.5 leading-relaxed">Guided 3-minute visual walkaround + engine idle sound scanner before you buy used.</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 opacity-90">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono-hud text-[11px] text-zinc-400">MODULE 03</span>
+            <span class="font-mono-hud text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.06] text-zinc-300 border border-white/15">ROADMAP</span>
+          </div>
+          <h3 class="font-display font-bold text-white">TorqRay Pro &amp; OBD2</h3>
+          <p class="text-xs text-zinc-300/80 mt-1.5 leading-relaxed">Bluetooth diagnostic co-pilot for drivers plus branded inspection sheets for independent garages.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="siteFooter" class="mt-12 text-center font-mono-hud text-[11px] text-zinc-500">
+      TORQRAY &bull; AI VEHICLE INTELLIGENCE &bull; NOT A SUBSTITUTE FOR CERTIFIED SAFETY INSPECTION
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

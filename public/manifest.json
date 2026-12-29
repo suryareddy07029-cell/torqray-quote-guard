@@ -1,0 +1,16 @@
+{
+  "name": "TorqRay \u2014 Liquid Glass AI Vehicle Intelligence",
+  "short_name": "TorqRay",
+  "description": "Futuristic frosted-glass AI repair quote auditor for cars and motorcycles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040711",
+  "theme_color": "#040711",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name = "torqray-quote-guard"
+main = "src/worker.js"
+compatibility_date = "2026-12-29"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+APP_NAME = "TorqRay"
+GEMINI_MODEL = "gemini-helium"
+FREE_SCAN_LIMIT = "1"
+PASS_DURATION_DAYS = "7"
+CHECKOUT_URL = "https://your-dodo-checkout-link.example"
+
+# Uncomment after creating your D1 database:
+# npx wrangler d1 create torqray-db
+# npx wrangler d1 execute torqray-db --remote --file=./src/db.sql
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "torqray-db"
+# database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
